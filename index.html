@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Space &amp; Roastery — Venue Acara, Co-working Space &amp; Coffee Roastery</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ccircle cx='49' cy='15' r='4.5' fill='%238A1C1C'/%3E%3Ctext x='17' y='45' fill='%23F6F6F4' font-family='Georgia,serif' font-size='36'%3EK%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Kala Space & Roastery di Senopati, Jakarta Selatan. Reservasi ruang kerja & rapat anti-bentrok, pemesanan menu kopi sangrai, kalkulator paket sewa venue, dan undangan digital."
+  />
+
+  <!-- Tipografi Swiss Editorial + Precision Mono: Newsreader, Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = window.localStorage.getItem('kala_theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          savedTheme === 'dark' ? 'dark' : 'light'
+        );
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body id="top">
+  <!-- Navigasi Utama Minimalis -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Kala Space & Roastery Beranda">
+        <span class="brand-wordmark">Kala</span>
+        <span class="brand-sub">SPACE &amp; ROASTERY</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Navigasi Modul Utama">
+        <a href="#profil" class="nav-link">Profil</a>
+        <button type="button" class="nav-link nav-tab-trigger is-active" data-goto-tab="modul-a">
+          Reservasi Ruang
+        </button>
+        <button type="button" class="nav-link nav-tab-trigger" data-goto-tab="modul-b">
+          Menu F&amp;B
+          <span class="cart-count-pill tabular-nums" id="headerCartCount">0</span>
+        </button>
+        <button type="button" class="nav-link nav-tab-trigger" data-goto-tab="modul-c">
+          Kalkulator Venue
+        </button>
+        <button type="button" class="nav-link nav-tab-trigger" data-goto-tab="modul-d">
+          Undangan &amp; RSVP
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-status-pill js-operational-status" id="headerOperationalStatus">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Buka Sekarang</span>
+        </span>
+
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-label="Ubah tema warna tampilan"
+          title="Beralih antara Mode Terang dan Mode Gelap"
+        >
+          <!-- Ikon Matahari (tampil saat Light Mode aktif / indikator tema) -->
+          <svg
+            class="theme-icon theme-icon-sun"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+          <!-- Ikon Bulan (tampil saat Dark Mode aktif) -->
+          <svg
+            class="theme-icon theme-icon-moon"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-toggle-label" id="themeToggleLabel">Terang</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="menu-bars" aria-hidden="true"></span>
+          <span class="menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile Ringkas -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#profil" class="mobile-nav-item" data-close-drawer>Profil &amp; Ikhtisar Studio</a>
+        <button type="button" class="mobile-nav-item" data-goto-tab="modul-a">01 · Reservasi Ruang &amp; Meja</button>
+        <button type="button" class="mobile-nav-item" data-goto-tab="modul-b">
+          02 · Menu Digital &amp; Order F&amp;B (<span class="tabular-nums" id="mobileCartCount">0</span>)
+        </button>
+        <button type="button" class="mobile-nav-item" data-goto-tab="modul-c">03 · Kalkulator Paket Venue</button>
+        <button type="button" class="mobile-nav-item" data-goto-tab="modul-d">04 · Undangan Digital &amp; RSVP</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Grid 2 Kolom Asimetris + Kartu Operasional Gelap (#111111) -->
+  <section id="profil" class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Kolom Kiri: Headline, Deskripsi Ringkas, & 2 Tombol Bersih -->
+        <div class="hero-copy">
+          <p class="eyebrow" id="brandEditionText">EDISI IV — SENOPATI, JAKARTA SELATAN</p>
+          <h1 class="hero-title">
+            Ruang bertumbuh bagi gagasan tenang, seduhan berkarakter, dan perayaan bersahaja.
+          </h1>
+          <p class="hero-lead">
+            Berdiri di sudut teduh Senopati, <strong>Kala Space &amp; Roastery</strong> memadukan meja kerja hening,
+            ruang rapat kedap suara, sangrai biji kopi Nusantara, serta pavilion acara berkapasitas
+            <span class="tabular-nums">150</span> tamu dalam satu arsitektur ruang yang terukur.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-goto-tab="modul-a">
+              Reservasi Ruang
+            </button>
+            <button type="button" class="btn-outline" data-goto-tab="modul-b">
+              Menu Roastery &amp; F&amp;B
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kartu Ringkasan Operasional Gelap (#111111) -->
+        <div class="hero-ops-card" aria-label="Ikhtisar Operasional Kala Space & Roastery">
+          <div class="ops-card-top">
+            <span class="operational-pill js-operational-status" id="liveOperationalStatus">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="status-text">Buka Sekarang · 08:00–22:00 WIB</span>
+            </span>
+            <span class="ops-clock tabular-nums" id="liveClockDisplay">--:-- WIB</span>
+          </div>
+
+          <dl class="ops-meta-grid">
+            <div class="ops-meta-item">
+              <dt>Jam Operasional</dt>
+              <dd class="tabular-nums">08:00 – 22:00 WIB (Setiap Hari)</dd>
+            </div>
+            <div class="ops-meta-item">
+              <dt>Kapasitas Ruang</dt>
+              <dd class="tabular-nums">1 Kursi Kerja – 150 Tamu Pavilion</dd>
+            </div>
+            <div class="ops-meta-item ops-meta-full">
+              <dt>Lokasi Studio</dt>
+              <dd>Jl. Tulodong Atas No. 28, Senopati, Jakarta Selatan</dd>
+            </div>
+          </dl>
+
+          <div class="ops-services-block">
+            <span class="ops-services-heading">Ekosistem 4 Layanan Terpadu</span>
+            <div class="ops-services-grid">
+              <button type="button" class="ops-service-item" data-goto-tab="modul-a">
+                <span class="ops-service-code tabular-nums">01</span>
+                <span class="ops-service-info">
+                  <strong>Co-working &amp; Meeting</strong>
+                  <small class="tabular-nums">Mulai Rp35.000/jam</small>
+                </span>
+              </button>
+              <button type="button" class="ops-service-item" data-goto-tab="modul-b">
+                <span class="ops-service-code tabular-nums">02</span>
+                <span class="ops-service-info">
+                  <strong>Roastery &amp; Kitchen</strong>
+                  <small class="tabular-nums">Diskon 10% &ge; Rp100rb</small>
+                </span>
+              </button>
+              <button type="button" class="ops-service-item" data-goto-tab="modul-c">
+                <span class="ops-service-code tabular-nums">03</span>
+                <span class="ops-service-info">
+                  <strong>Venue &amp; Gathering</strong>
+                  <small class="tabular-nums">10 – 150 Tamu</small>
+                </span>
+              </button>
+              <button type="button" class="ops-service-item" data-goto-tab="modul-d">
+                <span class="ops-service-code tabular-nums">04</span>
+                <span class="ops-service-info">
+                  <strong>Digital Invitation</strong>
+                  <small>URL Tamu &amp; RSVP</small>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sistem Interaktif All-in-One -->
+  <main id="sistem-interaktif" class="workspace-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SISTEM INTERAKTIF TERPADU</p>
+          <h2 class="section-title">Reservasi, Pemesanan, &amp; Perencanaan Acara</h2>
+        </div>
+        <p class="section-note">
+          Seluruh validasi jadwal, kalkulasi harga, dan pratinjau pesan WhatsApp diperbarui secara real-time di sisi
+          kanan layar Anda tanpa memuat ulang halaman.
+        </p>
+      </div>
+
+      <!-- Navigasi Tab Antar-Modul -->
+      <div class="module-tabs" role="tablist" aria-label="Modul Interaktif Kala Space">
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-modul-a"
+          class="module-tab is-active"
+          aria-selected="true"
+          aria-controls="modul-a"
+          data-tab="modul-a"
+        >
+          <span class="tab-num tabular-nums">01</span>
+          <span class="tab-text">
+            <strong>Reservasi Ruang</strong>
+            <small>Slot Anti-Bentrok</small>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-modul-b"
+          class="module-tab"
+          aria-selected="false"
+          aria-controls="modul-b"
+          data-tab="modul-b"
+        >
+          <span class="tab-num tabular-nums">02</span>
+          <span class="tab-text">
+            <strong>Menu &amp; Order F&amp;B</strong>
+            <small>Keranjang <span class="tabular-nums" id="tabCartBadge">(0 item)</span></small>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-modul-c"
+          class="module-tab"
+          aria-selected="false"
+          aria-controls="modul-c"
+          data-tab="modul-c"
+        >
+          <span class="tab-num tabular-nums">03</span>
+          <span class="tab-text">
+            <strong>Kalkulator Venue</strong>
+            <small>Estimasi Gathering</small>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          id="tab-btn-modul-d"
+          class="module-tab"
+          aria-selected="false"
+          aria-controls="modul-d"
+          data-tab="modul-d"
+        >
+          <span class="tab-num tabular-nums">04</span>
+          <span class="tab-text">
+            <strong>Undangan &amp; RSVP</strong>
+            <small>Dinamis via URL</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- Area Kerja Split 2 Kolom Desktop (~60% Kiri Interaktif | ~40% Kanan Sticky WA Gelap) -->
+      <div class="workspace-grid" id="workspaceGrid">
+        <div class="module-stage">
+          <!-- ============================================================ -->
+          <!-- MODUL A: RESERVASI RUANG & MEJA (SLOT ANTI-BENTROK)          -->
+          <!-- ============================================================ -->
+          <section
+            id="modul-a"
+            role="tabpanel"
+            aria-labelledby="tab-btn-modul-a"
+            class="module-panel is-active"
+          >
+            <header class="panel-header">
+              <div>
+                <span class="panel-kicker">MODUL A · RESERVASI HARIAN</span>
+                <h3 class="panel-title">Reservasi Ruang &amp; Meja Kerja</h3>
+              </div>
+              <p class="panel-subtitle">
+                Mengunci otomatis jam yang telah lewat hari ini, durasi yang melampaui pukul
+                <span class="tabular-nums">22:00</span> WIB, serta slot yang berbenturan dengan jadwal terisi.
+              </p>
+            </header>
+
+            <!-- Langkah 1: Pilih Ruang -->
+            <div class="field-block">
+              <div class="field-header">
+                <label class="field-label">1. Pilih Tipe Ruang</label>
+                <span class="field-meta">Tarif per jam</span>
+              </div>
+              <div class="room-cards-list" id="roomSelectorList" role="radiogroup" aria-label="Pilihan Ruang">
+                <!-- Dirender oleh app.js dari data.js -->
+              </div>
+            </div>
+
+            <!-- Langkah 2: Tanggal & Durasi -->
+            <div class="field-block two-col-fields">
+              <div>
+                <div class="field-header">
+                  <label class="field-label" for="bookingDate">2. Tanggal Kunjungan</label>
+                  <span class="field-meta">Min. hari ini</span>
+                </div>
+                <input
+                  type="date"
+                  id="bookingDate"
+                  class="editorial-input tabular-nums"
+                  required
+                />
+                <p class="field-helper" id="bookingDateHelper"></p>
+              </div>
+
+              <div>
+                <div class="field-header">
+                  <span class="field-label" id="durationLabel">3. Durasi Sewa</span>
+                  <span class="field-meta tabular-nums" id="selectedDurationDisplay">2 Jam</span>
+                </div>
+                <div class="duration-pills" id="durationSelector" role="radiogroup" aria-labelledby="durationLabel">
+                  <!-- Dirender 1 s/d 6 jam oleh app.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Langkah 3: Slot Jam Operasional -->
+            <div class="field-block">
+              <div class="field-header">
+                <span class="field-label">4. Pilih Jam Mulai (<span class="tabular-nums">08:00 – 22:00</span> WIB)</span>
+                <span class="field-meta tabular-nums" id="selectedSlotRangeLabel">Belum dipilih</span>
+              </div>
+
+              <div class="slot-legend" aria-label="Keterangan Status Slot">
+                <span class="legend-item"><i class="swatch swatch-available"></i> Tersedia</span>
+                <span class="legend-item"><i class="swatch swatch-selected"></i> Dipilih</span>
+                <span class="legend-item"><i class="swatch swatch-booked"></i> Terisi</span>
+                <span class="legend-item"><i class="swatch swatch-locked"></i> Lewat / Bentrok / Tutup</span>
+              </div>
+
+              <div class="slots-grid" id="timeSlotGrid" role="radiogroup" aria-label="Slot Jam Mulai">
+                <!-- Dirender oleh app.js -->
+              </div>
+
+              <div class="inline-notice" id="slotStatusNote" role="status"></div>
+            </div>
+
+            <!-- Langkah 4: Data Pemesan -->
+            <div class="field-block two-col-fields">
+              <div>
+                <div class="field-header">
+                  <label class="field-label" for="bookingCustomerName">
+                    5. Nama Lengkap Pemesan <span class="required-mark">*</span>
+                  </label>
+                </div>
+                <input
+                  type="text"
+                  id="bookingCustomerName"
+                  class="editorial-input"
+                  placeholder="Contoh: Nadia Kusuma"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div>
+                <div class="field-header">
+                  <label class="field-label" for="bookingNotes">6. Catatan Tambahan</label>
+                  <span class="field-meta">Opsional</span>
+                </div>
+                <input
+                  type="text"
+                  id="bookingNotes"
+                  class="editorial-input"
+                  placeholder="Misal: Kabel HDMI / kursi dekat taman"
+                />
+              </div>
+            </div>
+
+            <!-- Ringkasan Biaya Modul A -->
+            <div class="summary-bar">
+              <div class="summary-bar-left">
+                <span class="summary-label">Estimasi Biaya Sewa Ruang</span>
+                <span class="summary-breakdown tabular-nums" id="bookingFormulaText">-</span>
+              </div>
+              <div class="summary-bar-right">
+                <strong class="summary-total tabular-nums" id="bookingTotalDisplay">Rp0</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- MODUL B: MENU DIGITAL & ORDER F&B (KERANJANG LOCALSTORAGE)   -->
+          <!-- ============================================================ -->
+          <section
+            id="modul-b"
+            role="tabpanel"
+            aria-labelledby="tab-btn-modul-b"
+            class="module-panel"
+            hidden
+          >
+            <header class="panel-header">
+              <div>
+                <span class="panel-kicker">MODUL B · ROASTERY BAR &amp; ARTISAN KITCHEN</span>
+                <h3 class="panel-title">Menu Digital &amp; Pemesanan F&amp;B</h3>
+              </div>
+              <p class="panel-subtitle">
+                Pilih varian penyajian untuk melihat harga satuan secara langsung. Keranjang tersimpan otomatis di
+                perangkat Anda.
+              </p>
+            </header>
+
+            <!-- Bar Progres Diskon 10% -->
+            <div class="discount-banner" id="fnbDiscountBanner">
+              <div class="discount-banner-top">
+                <span class="discount-tag tabular-nums">PRIVILEGE 10%</span>
+                <p class="discount-message tabular-nums" id="fnbDiscountText">
+                  Belanja minimal Rp100.000 untuk menikmati diskon otomatis 10%.
+                </p>
+              </div>
+              <div class="discount-progress-track" aria-hidden="true">
+                <div class="discount-progress-fill" id="fnbDiscountProgressFill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="category-filter-bar" id="fnbCategoryTabs" role="tablist" aria-label="Filter Kategori Menu">
+              <!-- Dirender oleh app.js -->
+            </div>
+
+            <!-- Daftar Katalog Menu -->
+            <div class="menu-catalog-list" id="fnbMenuGrid">
+              <!-- Dirender oleh app.js -->
+            </div>
+
+            <!-- Keranjang Belanja & Pengaturan Pesanan -->
+            <div class="cart-section" id="fnbCartSection">
+              <div class="cart-section-header">
+                <div>
+                  <span class="panel-kicker">KERANJANG BELANJA</span>
+                  <h4 class="cart-title">Rincian Pesanan &amp; Mode Penyajian</h4>
+                </div>
+                <button type="button" class="btn-link-danger" id="clearCartBtn" hidden>
+                  Kosongkan Keranjang
+                </button>
+              </div>
+
+              <div class="cart-items-container" id="fnbCartItems">
+                <!-- Dirender oleh app.js -->
+              </div>
+
+              <!-- Mode Pesanan Dinamis: Dine-in vs Takeaway -->
+              <div class="order-mode-box">
+                <div class="field-header">
+                  <span class="field-label">Mode Pesanan <span class="required-mark">*</span></span>
+                </div>
+                <div class="segmented-control" role="radiogroup" aria-label="Mode Pesanan F&B">
+                  <button
+                    type="button"
+                    class="segment-btn is-active"
+                    data-order-mode="dine-in"
+                    aria-checked="true"
+                    role="radio"
+                  >
+                    Dine-in (Makan di Tempat)
+                  </button>
+                  <button
+                    type="button"
+                    class="segment-btn"
+                    data-order-mode="takeaway"
+                    aria-checked="false"
+                    role="radio"
+                  >
+                    Takeaway (Ambil Sendiri)
+                  </button>
+                </div>
+
+                <div class="two-col-fields order-meta-fields">
+                  <!-- Input Dinamis Dine-in: Nomor Meja -->
+                  <div id="dineInFieldGroup">
+                    <div class="field-header">
+                      <label class="field-label" for="fnbTableNumber">
+                        Nomor Meja <span class="required-mark">*</span>
+                      </label>
+                      <span class="field-meta">Wajib Dine-in</span>
+                    </div>
+                    <input
+                      type="text"
+                      id="fnbTableNumber"
+                      class="editorial-input tabular-nums"
+                      placeholder="Contoh: Meja 08 / Courtyard-03"
+                    />
+                  </div>
+
+                  <!-- Input Dinamis Takeaway: Jam Pengambilan -->
+                  <div id="takeawayFieldGroup" hidden>
+                    <div class="field-header">
+                      <label class="field-label" for="fnbPickupTime">
+                        Jam Pengambilan <span class="required-mark">*</span>
+                      </label>
+                      <span class="field-meta">Wajib Takeaway</span>
+                    </div>
+                    <select id="fnbPickupTime" class="editorial-input tabular-nums">
+                      <!-- Opsi jam diisi dinamis oleh app.js -->
+                    </select>
+                  </div>
+
+                  <!-- Nama Pemesan / Catatan Dapur -->
+                  <div>
+                    <div class="field-header">
+                      <label class="field-label" for="fnbCustomerNote">Atas Nama / Catatan Barista</label>
+                      <span class="field-meta">Opsional</span>
+                    </div>
+                    <input
+                      type="text"
+                      id="fnbCustomerNote"
+                      class="editorial-input"
+                      placeholder="Misal: Arief — less ice"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ringkasan Kalkulasi F&B -->
+              <div class="fnb-totals-card">
+                <div class="totals-row">
+                  <span>Subtotal Menu</span>
+                  <span class="tabular-nums" id="fnbSubtotalDisplay">Rp0</span>
+                </div>
+                <div class="totals-row totals-discount-row" id="fnbDiscountRow">
+                  <span>Diskon Otomatis <span class="tabular-nums">10%</span> (&ge; <span class="tabular-nums">Rp100.000</span>)</span>
+                  <span class="tabular-nums" id="fnbDiscountAmountDisplay">-Rp0</span>
+                </div>
+                <div class="totals-row totals-grand-row">
+                  <span>Total Pembayaran</span>
+                  <strong class="tabular-nums" id="fnbGrandTotalDisplay">Rp0</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- MODUL C: KALKULATOR PAKET SEWA VENUE & GATHERING             -->
+          <!-- ============================================================ -->
+          <section
+            id="modul-c"
+            role="tabpanel"
+            aria-labelledby="tab-btn-modul-c"
+            class="module-panel"
+            hidden
+          >
+            <header class="panel-header">
+              <div>
+                <span class="panel-kicker">MODUL C · PERENCANAAN ANGGARAN ACARA</span>
+                <h3 class="panel-title">Kalkulator Paket Sewa Venue &amp; Gathering</h3>
+              </div>
+              <p class="panel-subtitle">
+                Atur jumlah tamu, durasi penggunaan ruang, konsumsi, serta fasilitas teknis untuk menghitung estimasi
+                total, biaya per orang, dan skema pembayaran secara real-time.
+              </p>
+            </header>
+
+            <!-- Slider Jumlah Tamu & Durasi Acara -->
+            <div class="sliders-grid">
+              <div class="slider-box">
+                <div class="slider-header">
+                  <label class="field-label" for="venueGuestsSlider">1. Jumlah Tamu</label>
+                  <output class="slider-readout tabular-nums" id="venueGuestsValue" for="venueGuestsSlider">
+                    35 Orang
+                  </output>
+                </div>
+                <input
+                  type="range"
+                  id="venueGuestsSlider"
+                  class="editorial-range"
+                  min="10"
+                  max="150"
+                  step="1"
+                  value="35"
+                />
+                <div class="slider-scale tabular-nums">
+                  <span>10 pax</span>
+                  <span>Batas Studio: 40 pax</span>
+                  <span>150 pax</span>
+                </div>
+              </div>
+
+              <div class="slider-box">
+                <div class="slider-header">
+                  <label class="field-label" for="venueDurationSlider">2. Durasi Acara</label>
+                  <output class="slider-readout tabular-nums" id="venueDurationValue" for="venueDurationSlider">
+                    4 Jam
+                  </output>
+                </div>
+                <input
+                  type="range"
+                  id="venueDurationSlider"
+                  class="editorial-range"
+                  min="3"
+                  max="12"
+                  step="1"
+                  value="4"
+                />
+                <div class="slider-scale tabular-nums">
+                  <span>3 jam</span>
+                  <span>6 jam</span>
+                  <span>12 jam</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pilihan Ruang Venue dengan Validasi Kapasitas Dinamis -->
+            <div class="field-block">
+              <div class="field-header">
+                <span class="field-label">3. Pilihan Ruang Venue</span>
+                <span class="field-meta" id="venueCapacityMeta">Menyesuaikan kapasitas tamu</span>
+              </div>
+
+              <div class="capacity-notice" id="venueCapacityNotice" role="status">
+                <!-- Diperbarui real-time saat tamu <= 40 atau > 40 -->
+              </div>
+
+              <div class="venue-rooms-grid" id="venueRoomList" role="radiogroup" aria-label="Pilihan Ruang Venue">
+                <!-- Dirender oleh app.js -->
+              </div>
+            </div>
+
+            <!-- Paket Konsumsi -->
+            <div class="field-block">
+              <div class="field-header">
+                <span class="field-label">4. Paket Konsumsi F&amp;B</span>
+                <span class="field-meta">Dihitung per pax</span>
+              </div>
+              <div class="catering-options-grid" id="venueCateringList" role="radiogroup" aria-label="Paket Konsumsi">
+                <!-- Dirender oleh app.js -->
+              </div>
+            </div>
+
+            <!-- Add-on Perlengkapan & Dokumentasi -->
+            <div class="field-block">
+              <div class="field-header">
+                <span class="field-label">5. Fasilitas Pendukung (Add-on)</span>
+                <span class="field-meta">Opsional</span>
+              </div>
+              <div class="addons-grid" id="venueAddonsList">
+                <!-- Dirender oleh app.js -->
+              </div>
+            </div>
+
+            <!-- Info Tambahan Penawaran -->
+            <div class="field-block two-col-fields">
+              <div>
+                <div class="field-header">
+                  <label class="field-label" for="venueClientName">Nama PIC / Instansi</label>
+                  <span class="field-meta">Opsional</span>
+                </div>
+                <input
+                  type="text"
+                  id="venueClientName"
+                  class="editorial-input"
+                  placeholder="Contoh: Saraswati — Studio Karsa"
+                />
+              </div>
+              <div>
+                <div class="field-header">
+                  <label class="field-label" for="venuePreferredDate">Rencana Tanggal Acara</label>
+                  <span class="field-meta">Default H+7</span>
+                </div>
+                <input type="date" id="venuePreferredDate" class="editorial-input tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Ledger Hasil Kalkulasi Real-Time -->
+            <div class="venue-ledger" aria-live="polite">
+              <div class="ledger-primary">
+                <div>
+                  <span class="ledger-eyebrow">TOTAL ESTIMASI INVESTASI ACARA</span>
+                  <strong class="ledger-grand-total tabular-nums" id="calcTotalEstimate">Rp0</strong>
+                </div>
+                <div class="ledger-pax-box">
+                  <span class="ledger-eyebrow">ESTIMASI PER ORANG (PRICE / PAX)</span>
+                  <strong class="ledger-pax-value tabular-nums" id="calcPricePerPax">Rp0 / pax</strong>
+                </div>
+              </div>
+
+              <div class="ledger-breakdown" id="calcComponentBreakdown">
+                <!-- Rincian komponen Ruang + Konsumsi + Add-on -->
+              </div>
+
+              <div class="ledger-payment-terms">
+                <div class="term-card">
+                  <span class="term-label">Termin I · Down Payment (<span class="tabular-nums">30%</span>)</span>
+                  <strong class="term-amount tabular-nums" id="calcDownPayment">Rp0</strong>
+                  <small class="term-note">Penguncian jadwal &amp; ruang venue</small>
+                </div>
+                <div class="term-card">
+                  <span class="term-label">Termin II · Pelunasan (<span class="tabular-nums">70%</span>)</span>
+                  <strong class="term-amount tabular-nums" id="calcSettlement">Rp0</strong>
+                  <small class="term-note">Diselesaikan H-7 sebelum acara</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================ -->
+          <!-- MODUL D: CONTOH UNDANGAN DIGITAL & RSVP (DINAMIS VIA URL)    -->
+          <!-- ============================================================ -->
+          <section
+            id="modul-d"
+            role="tabpanel"
+            aria-labelledby="tab-btn-modul-d"
+            class="module-panel"
+            hidden
+          >
+            <header class="panel-header">
+              <div>
+                <span class="panel-kicker">MODUL D · CONTOH EKOSISTEM UNDANGAN DIGITAL VENUE</span>
+                <h3 class="panel-title">Undangan Digital &amp; Buku Tamu RSVP</h3>
+              </div>
+              <p class="panel-subtitle">
+                Setiap reservasi acara di Kala Space dilengkapi halaman undangan digital yang otomatis menyapa nama
+                tamu melalui parameter tautan <code>?to=Nama+Tamu</code>.
+              </p>
+            </header>
+
+            <!-- Bar Uji Cepat: Simulasi Nama Tamu -->
+            <div class="guest-simulator-bar">
+              <div class="simulator-top">
+                <div>
+                  <span class="simulator-badge">SIMULASI NAMA TAMU</span>
+                  <p class="simulator-desc">
+                    Ketik nama tamu untuk melihat pembaruan teks undangan secara instan sekaligus menyalin tautannya.
+                  </p>
+                </div>
+              </div>
+
+              <div class="simulator-controls">
+                <div class="simulator-input-wrap">
+                  <label for="guestSimulatorInput" class="sr-only">Simulasi Nama Tamu</label>
+                  <input
+                    type="text"
+                    id="guestSimulatorInput"
+                    class="editorial-input"
+                    placeholder="Ketik nama tamu (contoh: Dr. Raka Mahendra & Partner)..."
+                  />
+                </div>
+                <button type="button" class="btn-primary" id="copyInvitationLinkBtn">
+                  Salin Link Undangan
+                </button>
+                <button type="button" class="btn-outline" id="resetGuestSimulatorBtn">
+                  Reset
+                </button>
+              </div>
+
+              <div class="simulator-url-preview">
+                <span class="url-label">Tautan Aktif:</span>
+                <code id="guestShareUrlPreview">?to=Tamu+Undangan</code>
+              </div>
+            </div>
+
+            <!-- Spread Undangan Editorial (Kiri) & Form RSVP + Buku Tamu (Kanan) -->
+            <div class="invitation-spread">
+              <!-- Kartu Undangan Digital -->
+              <article class="invitation-card" aria-label="Pratinjau Undangan Digital">
+                <div class="invitation-inner-border">
+                  <p class="invitation-category" id="invEventCategory">INTIMATE EVENING RECEPTION &amp; GATHERING</p>
+
+                  <div class="invitation-recipient-box">
+                    <span class="recipient-greeting">Kepada Yth. Bapak / Ibu / Rekan,</span>
+                    <h4 class="recipient-name" id="invitationGuestName">Tamu Undangan</h4>
+                  </div>
+
+                  <div class="invitation-divider" aria-hidden="true"></div>
+
+                  <p class="invitation-intro">
+                    Dengan penuh sukacita kami mengundang Anda untuk hadir dan berbagi kehangatan pada malam perayaan:
+                  </p>
+                  <h2 class="invitation-hosts" id="invHostsTitle">Arka Pradipta &amp; Nadin Saraswati</h2>
+                  <p class="invitation-subtitle" id="invEventSubtitle">
+                    Perayaan Pernikahan Intim &amp; Jamuan Makan Malam Keluarga
+                  </p>
+
+                  <!-- Live Countdown -->
+                  <div class="countdown-wrapper" aria-label="Hitung Mundur Waktu Acara">
+                    <span class="countdown-label">MENUJU HARI PERAYAAN</span>
+                    <div class="countdown-grid tabular-nums">
+                      <div class="countdown-cell">
+                        <strong id="cdDays">00</strong>
+                        <span>Hari</span>
+                      </div>
+                      <div class="countdown-cell">
+                        <strong id="cdHours">00</strong>
+                        <span>Jam</span>
+                      </div>
+                      <div class="countdown-cell">
+                        <strong id="cdMinutes">00</strong>
+                        <span>Menit</span>
+                      </div>
+                      <div class="countdown-cell">
+                        <strong id="cdSeconds">00</strong>
+                        <span>Detik</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Jadwal & Lokasi -->
+                  <div class="invitation-details-grid">
+                    <div class="inv-detail-block">
+                      <span class="inv-detail-label">WAKTU PELAKSANAAN</span>
+                      <strong id="invDateFormatted">Minggu, 24 Januari 2027</strong>
+                      <p class="tabular-nums" id="invTimeFormatted">18:30 – 21:30 WIB</p>
+                      <small id="invDressCode">Busana: Monokrom Hangat / Earth Tone Formal</small>
+                    </div>
+
+                    <div class="inv-detail-block">
+                      <span class="inv-detail-label">TEMPAT ACARA</span>
+                      <strong id="invVenueName">Main Event Hall — Kala Space &amp; Roastery</strong>
+                      <p id="invVenueAddress">
+                        Jl. Tulodong Atas No. 28, Senopati, Kebayoran Baru, Jakarta Selatan 12190
+                      </p>
+                      <button type="button" class="btn-copy-inline" id="copyVenueAddressBtn">
+                        Salin Alamat Venue
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Info Rekening / Tanda Kasih Digital -->
+                  <div class="invitation-gift-box">
+                    <div class="gift-info">
+                      <span class="inv-detail-label">TANDA KASIH DIGITAL (OPSIONAL)</span>
+                      <strong id="invBankName">Bank Central Asia (BCA)</strong>
+                      <p class="tabular-nums">
+                        No. Rekening: <strong id="invAccountNumber">5410889201</strong> — a.n.
+                        <span id="invAccountHolder">Arka Pradipta</span>
+                      </p>
+                    </div>
+                    <button type="button" class="btn-outline btn-sm" id="copyBankAccountBtn">
+                      Salin No. Rekening
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Kolom RSVP & Buku Tamu -->
+              <div class="rsvp-column">
+                <form id="rsvpForm" class="rsvp-form-card" novalidate>
+                  <span class="panel-kicker">KONFIRMASI KEHADIRAN (RSVP)</span>
+                  <h4 class="rsvp-title">Buku Tamu &amp; Ucapan</h4>
+
+                  <div class="rsvp-field">
+                    <div class="field-header">
+                      <label class="field-label" for="rsvpNameInput">
+                        Nama Tamu <span class="required-mark">*</span>
+                      </label>
+                      <button type="button" class="btn-use-guest-name" id="useSimulatedNameBtn">
+                        Gunakan nama undangan
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      id="rsvpNameInput"
+                      class="editorial-input"
+                      placeholder="Masukkan nama lengkap Anda"
+                      required
+                    />
+                  </div>
+
+                  <div class="two-col-fields rsvp-field">
+                    <div>
+                      <div class="field-header">
+                        <label class="field-label" for="rsvpAttendanceSelect">Status Kehadiran</label>
+                      </div>
+                      <select id="rsvpAttendanceSelect" class="editorial-input">
+                        <option value="Hadir">Hadir</option>
+                        <option value="Tidak Hadir">Berhalangan / Tidak Hadir</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <div class="field-header">
+                        <label class="field-label" for="rsvpGuestsSelect">Jumlah Tamu</label>
+                      </div>
+                      <select id="rsvpGuestsSelect" class="editorial-input tabular-nums">
+                        <option value="1">1 Orang</option>
+                        <option value="2">2 Orang</option>
+                        <option value="3">3 Orang</option>
+                        <option value="4">4 Orang</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="rsvp-field">
+                    <div class="field-header">
+                      <label class="field-label" for="rsvpMessageInput">
+                        Ucapan &amp; Doa <span class="required-mark">*</span>
+                      </label>
+                    </div>
+                    <textarea
+                      id="rsvpMessageInput"
+                      class="editorial-input editorial-textarea"
+                      rows="3"
+                      placeholder="Tuliskan ucapan hangat atau konfirmasi kehadiran Anda..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <p class="rsvp-error-msg" id="rsvpErrorMsg" hidden></p>
+
+                  <button type="submit" class="btn-primary btn-full">
+                    Kirim Konfirmasi RSVP
+                  </button>
+                </form>
+
+                <!-- Daftar Buku Tamu (Tersimpan di localStorage) -->
+                <div class="guestbook-card">
+                  <div class="guestbook-header">
+                    <div>
+                      <span class="panel-kicker">DAFTAR BUKU TAMU REAL-TIME</span>
+                      <h5 class="guestbook-title">Ucapan Terkini</h5>
+                    </div>
+                    <div class="guestbook-stats tabular-nums" id="rsvpStatsSummary">
+                      <!-- Diisi oleh app.js -->
+                    </div>
+                  </div>
+
+                  <div class="guestbook-list" id="rsvpGuestbookList" aria-live="polite">
+                    <!-- Dirender oleh app.js dari localStorage -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- PANEL PRATINJAU PESAN WHATSAPP REAL-TIME (DARK STICKY SIDEBAR) -->
+        <!-- ============================================================== -->
+        <aside class="wa-preview-aside" id="waPreviewAside" aria-label="Panel Pratinjau Pesan WhatsApp">
+          <div class="wa-card">
+            <div class="wa-card-header">
+              <div>
+                <span class="wa-eyebrow" id="waModuleBadge">MODUL A · RESERVASI RUANG</span>
+                <h4 class="wa-title">Pratinjau Pesan WhatsApp</h4>
+              </div>
+              <span class="wa-status-pill" id="waStatusBadge">Belum Lengkap</span>
+            </div>
+
+            <div class="wa-recipient-line tabular-nums">
+              <span>Tujuan Concierge</span>
+              <strong id="waTargetDisplay">+62 812-9480-2710</strong>
+            </div>
+
+            <div class="wa-paper-wrap">
+              <pre class="wa-message-preview" id="waMessagePreview"></pre>
+            </div>
+
+            <p class="wa-validation-hint" id="waValidationHint"></p>
+
+            <div class="wa-actions">
+              <button type="button" class="btn-wa-send btn-full" id="waSendBtn" disabled>
+                Kirim ke WhatsApp Concierge &nearr;
+              </button>
+              <button type="button" class="btn-wa-copy btn-full" id="waCopyTextBtn">
+                Salin Format Pesan
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Minimalis -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand-mark footer-brand">
+          <span class="brand-wordmark">Kala</span>
+          <span class="brand-sub">SPACE &amp; ROASTERY</span>
+        </div>
+        <p class="footer-tagline" id="footerTagline">
+          Ruang Bertumbuh, Seduhan Berkarakter, &amp; Perayaan Bersahaja.
+        </p>
+        <p class="footer-address" id="footerAddress">
+          Jl. Tulodong Atas No. 28, Senopati, Kebayoran Baru, Jakarta Selatan 12190
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">JAM OPERASIONAL</span>
+        <ul class="footer-list tabular-nums">
+          <li>Co-working &amp; Roastery: 08:00 – 22:00 WIB</li>
+          <li>Private Meeting Room: 08:00 – 22:00 WIB</li>
+          <li>Pavilion Event Hall: Sesuai Reservasi</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">LAYANAN DIGITAL</span>
+        <ul class="footer-list">
+          <li><button type="button" class="footer-nav-btn" data-goto-tab="modul-a">Reservasi Ruang &amp; Meja</button></li>
+          <li><button type="button" class="footer-nav-btn" data-goto-tab="modul-b">Menu Digital &amp; F&amp;B</button></li>
+          <li><button type="button" class="footer-nav-btn" data-goto-tab="modul-c">Kalkulator Paket Venue</button></li>
+          <li><button type="button" class="footer-nav-btn" data-goto-tab="modul-d">Undangan Digital &amp; RSVP</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-heading">KONTAK CONCIERGE</span>
+        <ul class="footer-list tabular-nums">
+          <li id="footerWhatsapp">+62 812-9480-2710</li>
+          <li id="footerEmail">concierge@kalaspace.id</li>
+          <li id="footerInstagram">@kalaspace.jkt</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; <span class="tabular-nums">2026</span> Kala Space &amp; Roastery. Seluruh hak cipta dilindungi.</span>
+      <span>Architecture, Roastery &amp; Hospitality System.</span>
+    </div>
+  </footer>
+
+  <!-- Kontainer Toast Notifikasi -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
